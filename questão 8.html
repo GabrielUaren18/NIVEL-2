@@ -1,0 +1,86 @@
+<script>
+
+/*8. Fa ̧ca um programa que preencha trˆes vetores com cinco posi ̧c ̃oes cada. O primeiro vetor
+
+receber ́a os nomes de cinco funcion ́arios; o segundo e o terceiro vetor receber ̃ao, respecti-
+vamente, o sal ́ario e o tempo de servi ̧co de cada um.
+
+Mostre:
+• um primeiro relat ́orio apenas com os nomes dos funcion ́arios que n ̃ao ter ̃ao aumento;
+• um segundo relat ́orio apenas com os nomes e os novos sal ́arios dos funcion ́arios que
+ter ̃ao aumento.
+Sabe-se que os funcion ́arios que ter ̃ao direito ao aumento s ̃ao aqueles que possuem:
+• tempo de servi ̧co superior a cinco anos ou sal ́ario inferior a R$ 800,00;
+• se o funcion ́ario satisfizer `as duas condi ̧c ̃oes anteriores, tempo de servi ̧co e sal ́ario, o
+aumento ser ́a de 35%;
+• se satisfizer apenas `a condi ̧c ̃ao tempo de servi ̧co, o aumento ser ́a de 25%;
+• se satisfizer apenas `a condi ̧c ̃ao sal ́ario, o aumento ser ́a de 15%.*/
+
+
+
+let nomes = new Array(5);
+let salarios = new Array(5);
+let temposServico = new Array(5);
+
+let relatorioSemAumento = "";
+let relatorioComAumento = "";
+
+for (let i = 0; i < 5; i++) {
+    nomes[i] = prompt("Digite o nome do funcionário " + (i + 1) + ":");
+    
+    salarios[i] = Number(prompt("Digite o salário de " + nomes[i] + ":"));
+    
+    temposServico[i] = Number(prompt("Digite o tempo de serviço (em anos) de " + nomes[i] + ":"));
+
+    let aumento = 0;
+
+    const tempoSuperior = temposServico[i] > 5;
+    
+    const salarioBaixo = salarios[i] < 800;
+
+    if (tempoSuperior && salarioBaixo) {
+        aumento = 0.35;
+    } else if (tempoSuperior) {
+        aumento = 0.25;
+    } else if (salarioBaixo) {
+        aumento = 0.15;
+    }
+
+    if (aumento > 0) {
+        let novoSalario = salarios[i] * (1 + aumento);
+       
+        relatorioComAumento += "Funcionário: " + nomes[i] + " | Novo salário: R$ " + novoSalario.toFixed(2) + "\n";
+    } else {
+       
+        relatorioSemAumento += "Funcionário: " + nomes[i] + "\n";
+    }
+}
+
+console.log("RELATÓRIO - Funcionários sem aumento:");
+
+console.log(relatorioSemAumento);
+
+console.log("\nRELATÓRIO - Funcionários com aumento:");
+
+console.log(relatorioComAumento);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

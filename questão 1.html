@@ -1,0 +1,30 @@
+<script>
+
+/*1. Fa ̧ca um programa que preencha um vetor com os modelos de cinco carros (exemplos de
+modelos: Fusca, Gol, Vectra etc). Carregue outro vetor com o consumo desses carros,
+isto  ́e, quantos quilˆometros cada um deles faz com um litro de combust ́ıvel. Calcule e
+mostre:
+• o modelo de carro mais econˆomico; e
+• quantos litros de combust ́ıvel cada um dos carros cadastrados consome para percorrer
+uma distˆancia de 1.000 km.*/
+
+let veiculos = ["FUSCA", "UNO", "PARATI", "GOL", "FERRARI"];
+
+let consumo = [15, 17, 9, 12, 3];
+
+let indiceMaiorConsumo = 0;
+
+for (let i = 1; i < consumo.length; i++) {
+    
+    if (consumo[i] > consumo[indiceMaiorConsumo]) {
+        
+        indiceMaiorConsumo = i;
+   
+    }
+
+}
+
+console.log("Veículo mais econômico:", veiculos[indiceMaiorConsumo], "-", consumo[indiceMaiorConsumo], "km/l");
+
+</script>
+

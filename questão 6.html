@@ -1,0 +1,47 @@
+<script>
+
+/*6. Fa ̧ca um programa que preencha um vetor com os nomes de sete alunos e carregue outro
+vetor com a m ́edia final desses alunos. Calcule e mostre:
+• o nome do aluno com maior m ́edia (desconsiderar empates);
+• para cada aluno n ̃ao aprovado, isto  ́e, com m ́edia menor que 7, mostrar quanto esse
+aluno precisa tirar na prova de exame final para ser aprovado. Considerar que a
+m ́edia para aprova ̧c ̃ao no exame  ́e 5.*/
+
+let gabarito = new Array(8);
+let alunos = new Array(10);
+let notas = new Array(10);
+let aprovados = 0;
+
+
+for (let i = 0; i < 8; i++) {
+    gabarito[i] = prompt("Digite o gabarito da questão " + (i + 1));
+}
+
+
+for (let i = 0; i < 10; i++) {
+    alunos[i] = prompt("Nome do aluno " + (i + 1) + ":");
+    notas[i] = 0;
+
+    for (let j = 0; j < 8; j++) {
+        let resposta = prompt("Aluno " + alunos[i] + " - Resposta da questão " + (j + 1) + ":").toUpperCase();
+        if (resposta === gabarito[j]) {
+            notas[i]++;
+        }
+    }
+
+    console.log(" Aluno: " + alunos[i] + " | Nota: " + notas[i]);
+
+    if (notas[i] >= 6) {
+        
+        aprovados++;
+    }
+}
+
+
+let porcentagem = (aprovados * 100) / alunos.length;
+
+console.log("Porcentagem de aprovação: " + porcentagem.toFixed(2) + "%");
+
+
+
+</script>

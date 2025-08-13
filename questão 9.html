@@ -1,0 +1,64 @@
+<script>
+
+/*9. Fa ̧ca um programa que preencha dois vetores, A e B, com vinte caracteres cada. A seguir,
+troque:
+• o 1o elemento de A com o 20o de B,
+2
+
+• o 2o de A com o 19o de B,
+• e assim por diante, at ́e trocar o 20o de A com o 1o de B.
+Mostre os vetores antes e depois da troca.*/
+
+
+    let a = new Array(20);
+    let b = new Array(20);
+    let temp;
+
+   
+    for (let i = 0; i < 20; i++) {
+        a[i] = prompt("Digite o " + (i + 1) + "º elemento de A:");
+        b[i] = prompt("Digite o " + (i + 1) + "º elemento de B:");
+    }
+
+   
+    console.log("Antes da troca:");
+    console.log("A:", a);
+    console.log("B:", b);
+
+    
+    for (let i = 0; i < 20; i++) {
+        temp = a[i];
+        a[i] = b[19 - i];
+        b[19 - i] = temp;
+    }
+
+   
+    console.log("Depois da troca:");
+    console.log("A:", a);
+    console.log("B:", b);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+</script>

@@ -1,0 +1,75 @@
+<script>
+
+/*7. Fa ̧ca um programa que preencha trˆes vetores com dez posi ̧c ̃oes cada um: o primeiro vetor,
+com os nomes de dez produtos; o segundo vetor, com os c ́odigos dos dez produtos; e o
+terceiro vetor, com os pre ̧cos dos produtos.
+Mostre um relat ́orio apenas com o nome, o c ́odigo, o pre ̧co e o novo pre ̧co dos produtos
+que sofrer ̃ao aumento.
+Sabe-se que:
+• os produtos que sofrer ̃ao aumento s ̃ao aqueles que possuem c ́odigo par ou pre ̧co
+superior a R$ 1.000,00;
+• para os produtos que satisfazem as duas condi ̧c ̃oes anteriores, c ́odigo e pre ̧co, o
+aumento ser ́a de 20%;
+• para aqueles que satisfazem apenas a condi ̧c ̃ao de c ́odigo, o aumento ser ́a de 15%;
+• para aqueles que satisfazem apenas a condi ̧c ̃ao de pre ̧co, o aumento ser ́a de 10%.*/
+
+
+let nomes = new Array(10);
+
+let codigos = new Array(10);
+
+let precos = new Array(10);
+
+console.log("RELATÓRIO DE PRODUTOS COM AUMENTO\n");
+
+for (let i = 0; i < 10; i++) {
+    
+    nomes[i] = prompt("Digite o nome do produto " + (i + 1) + ":");
+    
+    codigos[i] = Number(prompt("Digite o código do produto " + (i + 1) + ":"));
+    
+    precos[i] = Number(prompt("Digite o preço do produto " + (i + 1) + ":"));
+
+    let aumento = 0;
+
+    const codigoPar = codigos[i] % 2 === 0;
+    
+    const precoAlto = precos[i] > 1000;
+
+    if (codigoPar && precoAlto) {
+        aumento = 0.20;
+    } else if (codigoPar) {
+        aumento = 0.15;
+    } else if (precoAlto) {
+        aumento = 0.10;
+    }
+
+    if (aumento > 0) {
+       
+        let novoPreco = precos[i] * (1 + aumento);
+        
+        console.log("Produto: " + nomes[i]);
+        
+        console.log("Código: " + codigos[i]);
+        
+        console.log("Preço original: R$ " + precos[i].toFixed(2));
+        
+        console.log("Novo preço: R$ " + novoPreco.toFixed(2));
+       
+        console.log("-----------------------------");
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

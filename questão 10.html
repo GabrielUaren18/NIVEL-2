@@ -1,0 +1,89 @@
+<script>
+
+/*10. Fa ̧ca um programa que preencha um primeiro vetor com dez n ́umeros inteiros, e um
+segundo vetor com cinco n ́umeros inteiros.
+O programa dever ́a mostrar uma lista dos n ́umeros do primeiro vetor com seus respectivos
+divisores armazenados no segundo vetor, bem como suas posi ̧c ̃oes.
+Exemplo de sa ́ıda:
+Num 5 12 4 7 10 3 2 6 23 16
+1 2 3 4 5 6 7 8 9 10
+Divis 3 11 5 8 2
+1 2 3 4 5
+N ́umero 5
+Divis ́ıvel por 5 na posi ̧c~ao 3
+N ́umero 12
+Divis ́ıvel por 3 na posi ̧c~ao 1
+Divis ́ıvel por 2 na posi ̧c~ao 5
+N ́umero 4
+Divis ́ıvel por 2 na posi ̧c~ao 5
+N ́umero 7
+N~ao possui divisores no segundo vetor
+N ́umero 10
+Divis ́ıvel por 5 na posi ̧c~ao 3
+Divis ́ıvel por 2 na posi ̧c~ao 5
+...
+Para saber se um n ́umero  ́e divis ́ıvel por outro, deve-se testar o resto.
+Exemplo: RESTO(5/5) = 0*/
+
+
+    let vetorA = new Array(10);
+    let vetorB = new Array(5);
+
+    
+    for (let i = 0; i < 10; i++) {
+        vetorA[i] = Number(prompt("Digite um número para o vetor A (" + (i + 1) + "/10):"));
+    }
+
+    
+    for (let j = 0; j < 5; j++) {
+        vetorB[j] = Number(prompt("Digite um número para o vetor B (" + (j + 1) + "/5):"));
+    }
+
+    let texto = "";
+
+
+    for (let i = 0; i < 10; i++) {
+       
+        texto += "Número " + vetorA[i] + ":\n";
+        
+        let temDivisor = false;
+
+        for (let j = 0; j < 5; j++) {
+           
+            if (vetorA[i] % vetorB[j] === 0) {
+                
+                texto += " - Divisível por " + vetorB[j] + " (posição " + (j + 1) + ")\n";
+                
+                temDivisor = true;
+            }
+        }
+
+        if (!temDivisor) {
+            
+            texto += " - Não possui divisores no vetor B\n";
+        }
+    }
+
+    console.log(texto);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

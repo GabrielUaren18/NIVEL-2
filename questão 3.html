@@ -1,0 +1,60 @@
+<script>
+
+/*3. Fa ̧ca um programa que preencha um vetor com nove n ́umeros inteiros, calcule e mostre
+os n ́umeros primos e suas respectivas posi ̧c ̃oes.*/
+
+
+let numeros = [];
+
+for (let i = 0; i < 9; i++) {
+    
+    numeros[i] = Number(prompt("Digite o numero " + (i + 1) + ":"));
+}
+
+for (let i = 0; i < numeros.length; i++) {
+    
+    let primo = true;
+
+    if (numeros[i] <= 1) {
+        primo = false;
+   
+    } else {
+        
+        for (let j = 2; j < numeros[i]; j++) {
+            if (numeros[i] % j === 0) {
+                primo = false;
+                break;
+            }
+        }
+    }
+
+    if (primo) {
+        
+        console.log("Primo: " + numeros[i] + " - Posicao: " + i);
+    
+    }
+}
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

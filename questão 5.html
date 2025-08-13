@@ -1,0 +1,66 @@
+<script>
+
+/*5. Fa ̧ca um programa que receba o total das vendas de cada vendedor de uma loja e
+armazene-as em um vetor. Receba tamb ́em o percentual de comiss ̃ao a que cada ven-
+dedor tem direito e armazene-os em outro vetor. Receba os nomes desses vendedores e
+armazene-os em um terceiro vetor. Existem apenas dez vendedores na loja. Calcule e
+mostre:
+
+1
+
+• um relat ́orio com os nomes dos vendedores e os valores a receber referentes `a co-
+missao;
+
+• o total das vendas de todos os vendedores;
+• o maior valor a receber e o nome de quem o receber ́a;
+• o menor valor a receber e o nome de quem o receber ́a.*/
+
+
+
+let nomes = new Array(10);
+let vendas = new Array(10);
+let comissoes = new Array(10);
+let valoresReceber = new Array(10);
+
+let totalVendas = 0;
+let maiorValor = 0;
+let menorValor = Infinity;
+let nomeMaior = "";
+let nomeMenor = "";
+
+for (let i = 0; i < 10; i++) {
+    
+    nomes[i] = prompt("Digite o nome do vendedor " + (i + 1) + ":");
+    
+    vendas[i] = parseFloat(prompt("Digite o total de vendas de " + nomes[i] + ":"));
+    
+    comissoes[i] = parseFloat(prompt("Digite o percentual de comissão (%) de " + nomes[i] + ":"));
+
+    valoresReceber[i] = (vendas[i] * comissoes[i]) / 100;
+    totalVendas += vendas[i];
+
+    if (valoresReceber[i] > maiorValor) {
+        maiorValor = valoresReceber[i];
+        nomeMaior = nomes[i];
+    }
+
+    if (valoresReceber[i] < menorValor) {
+        menorValor = valoresReceber[i];
+        nomeMenor = nomes[i];
+    }
+}
+
+console.log("Relatório de Comissão:");
+
+for (let i = 0; i < 10; i++) {
+    
+    console.log("Vendedor: " + nomes[i] + " - Comissão a receber: R$ " + valoresReceber[i].toFixed(2));
+}
+
+console.log("Total de vendas: R$ " + totalVendas.toFixed(2));
+
+console.log("Maior comissão: " + nomeMaior + " - R$ " + maiorValor.toFixed(2));
+
+console.log("Menor comissão: " + nomeMenor + " - R$ " + menorValor.toFixed(2));
+
+</script>

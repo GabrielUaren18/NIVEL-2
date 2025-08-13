@@ -1,0 +1,63 @@
+<script>
+
+/*2. Fa ̧ca um programa para corrigir provas de m ́ultipla escolha. Cada prova tem oito quest ̃oes
+e cada quest ̃ao vale um ponto. O primeiro conjunto de dados a ser lido  ́e o gabarito da
+prova. Os outros dados s ̃ao os n ́umeros dos alunos e as respostas que deram `as quest ̃oes.
+Existem dez alunos matriculados. Calcule e mostre:
+• o n ́umero e a nota de cada aluno; e
+• a porcentagem de aprova ̧c ̃ao, sabendo-se que a nota m ́ınima  ́e 6.*/
+
+
+let alunos = new Array(10);
+let gabarito = new Array(8);
+let respostas = new Array(8);
+let nota = new Array(10);
+
+let contador = 0;
+
+
+for (let i = 0; i < gabarito.length; i++) {
+   gabarito[i] = prompt("Digite o gabarito da questão " + (i + 1));
+
+}
+
+for (let n = 0; n < nota.length; n++) {
+    nota[n] = 0;
+}
+
+
+for (let i = 0; i < alunos.length; i++) {
+    alunos[i] = Number(prompt("Digite o número de identificação do aluno " + (i + 1)));
+
+    for (let z = 0; z < respostas.length; z++) {
+        respostas[z] = prompt("Digite a resposta para a questão " + (z + 1));
+    }
+}
+
+        if (respostas[z] === gabarito[z]) {
+            nota[i]++;
+        }
+    
+
+    if (nota[index] >= 6) {
+        contador++;
+    }
+
+   console.log(`O numero do aluno: ${alunos[index]} \nNota do mesmo: ${nota[index]} \nporcentagem da aprovação: %${((contador*100)/10).toFixed(2)}`)  
+
+/*No seu código, o "número do aluno" é só um identificador que você pede para o usuário digitar, como se fosse um código de matrícula.
+
+📌 Exemplo:
+
+Aluno 1 → número 101
+
+Aluno 2 → número 102
+
+Aluno 3 → número 103
+
+Ou, se você não tiver esses códigos, pode simplesmente usar:
+
+1, 2, 3… até 10*/
+     
+
+</script>

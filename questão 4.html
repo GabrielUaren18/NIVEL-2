@@ -1,0 +1,96 @@
+<script>
+
+/*4. Fa ̧ca um programa para controlar o estoque de mercadorias de uma empresa. Inicial-
+mente, o programa dever ́a preencher dois vetores com dez posi ̧c ̃oes cada, onde o primeiro
+
+corresponde ao c ́odigo do produto e o segundo, ao total desse produto em estoque.
+Logo ap ́os, o programa dever ́a ler um conjunto indeterminado de dados contendo o c ́odigo
+de um cliente e o c ́odigo do produto que ele deseja comprar, juntamente com a quantidade.
+C ́odigo do cliente igual a zero indica fim do programa. O programa dever ́a verificar:
+• se o c ́odigo do produto solicitado existe. Se existir, tentar atender ao pedido; caso
+contr ́ario, exibir a mensagem C ́odigo inexistente;
+• cada pedido feito por um cliente s ́o pode ser atendido integralmente. Caso isso n ̃ao
+
+seja poss ́ıvel, escrever a mensagem N ̃ao temos estoque suficiente dessa merca-
+doria. Se puder atendˆe-lo, escrever a mensagem Pedido atendido. Obrigado e
+
+volte sempre;
+• efetuar a atualiza ̧c ̃ao do estoque somente se o pedido for atendido integralmente;
+• no final do programa, escrever os c ́odigos dos produtos com seus respectivos estoques
+j ́a atualizados.*/
+
+
+let codigos = [];
+
+let estoque = [];
+
+
+for (let i = 0; i < 10; i++) {
+    
+    codigos[i] = Number(prompt("Digite o codigo do produto " + (i + 1) + ":"));
+   
+    estoque[i] = Number(prompt("Digite a quantidade em estoque do produto " + codigos[i] + ":"));
+}
+
+
+while (true) {
+   
+    let cliente = Number(prompt("Digite o codigo do cliente (0 para sair):"));
+    
+    if (cliente === 0) break;
+
+    let codProduto = Number(prompt("Digite o codigo do produto desejado:"));
+    
+    let quantidade = Number(prompt("Digite a quantidade desejada:"));
+
+    
+    let posicao = codigos.indexOf(codProduto);
+    
+    if (posicao === -1) {
+       
+        console.log("Codigo inexistente");
+    
+    } else {
+       
+        if (quantidade > estoque[posicao]) {
+            console.log("Nao temos estoque suficiente dessa mercadoria");
+       
+        } else {
+            estoque[posicao] -= quantidade;
+            console.log("Pedido atendido. Obrigado e volte sempre");
+        }
+    }
+}
+
+
+console.log("Estoque atualizado:");
+
+for (let i = 0; i < codigos.length; i++) {
+   
+    console.log("Produto: " + codigos[i] + " - Estoque: " + estoque[i]);
+}
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
